@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafafa;
-  --foreground: #171717;
-  --muted: #666666;
-  --border: #e5e5e5;
-  --surface: #ffffff;
-  --accent: #2563eb;
+  --background: #101318;
+  --foreground: #f4f4f5;
+  --muted: #a1a1aa;
+  --border: #272b35;
+  --surface: #1a1d24;
+  --accent: #a78bfa;
+  --accent-strong: #8b5cf6;
 }
 
 * {
@@ -32,4 +33,13 @@ a {
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(167, 139, 250, 0.35);
+  color: #ffffff;
+}
+
+body {
+  overflow-x: hidden;
 }
