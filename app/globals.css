@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 :root {
@@ -5,7 +6,7 @@
   --foreground: #f4f4f5;
   --muted: #a1a1aa;
   --border: #272b35;
-  --surface: #1a1d24;
+  --surface: #171b24;
   --accent: #a78bfa;
   --accent-strong: #8b5cf6;
 }
@@ -16,10 +17,12 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
   margin: 0;
+  overflow-x: hidden;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
@@ -40,6 +43,90 @@ a {
   color: #ffffff;
 }
 
-body {
-  overflow-x: hidden;
+/* Shared homepage sections */
+.home-section {
+  position: relative;
+  padding-block: 3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
+  background:
+    radial-gradient(
+      ellipse at 15% 50%,
+      rgba(139, 92, 246, 0.035),
+      transparent 45%
+    ),
+    #101318;
+}
+
+/* Consistent content width and horizontal spacing */
+.section-shell {
+  width: min(100% - 2rem, 1152px);
+  max-width: 1152px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.section-eyebrow {
+  color: #a78bfa;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.section-heading {
+  margin-top: 0.65rem;
+  color: #fafafa;
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+/* Tablet and larger screens */
+@media (min-width: 640px) {
+  .section-shell {
+    padding-inline: 1.5rem;
+  }
+
+  .section-heading {
+    font-size: 1.9rem;
+  }
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+  .home-section {
+    padding-block: 3.5rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 639px) {
+  .home-section {
+    padding-block: 2.25rem;
+  }
+
+  .section-shell {
+    padding-inline: 0.25rem;
+  }
+
+  .section-heading {
+    font-size: 1.5rem;
+  }
+}
+
+/* Accessibility: respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
