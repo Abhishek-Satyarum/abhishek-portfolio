@@ -101,20 +101,31 @@ export default function ExperienceSequence({
                         {experience.organization}
                       </p>
                     )}
-                    <p
-                      className={
-                        experience.description.startsWith("Add a short")
-                          ? "experience-scene-description is-placeholder"
-                          : "experience-scene-description"
-                      }
-                    >
+                    {(experience.role ||
+                      experience.project ||
+                      experience.idea) && (
+                      <p className="experience-scene-context">
+                        {experience.role && (
+                          <span>Role · {experience.role}</span>
+                        )}
+                        {experience.project && (
+                          <span>Project · {experience.project}</span>
+                        )}
+                        {experience.idea && (
+                          <span>Idea · {experience.idea}</span>
+                        )}
+                      </p>
+                    )}
+                    <p className="experience-scene-description">
                       {experience.description}
                     </p>
-                    <p className="experience-scene-date">{experience.date}</p>
+                    <p className="experience-scene-date">
+                      <time>{experience.date}</time>
+                    </p>
                   </div>
 
                   <div
-                    className={`experience-visual experience-visual--${experience.images.length}`}
+                    className={`experience-visual experience-visual--${experience.layout}`}
                   >
                     {experience.images.length > 0 && (
                       <div className="experience-photo-layout">

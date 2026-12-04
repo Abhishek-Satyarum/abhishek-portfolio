@@ -34,7 +34,11 @@ export default function MomentImageFrame({
           className="moment-image-asset"
         />
       ) : (
-        <div className="moment-image-placeholder" role="img" aria-label={image.alt}>
+        <div
+          className="moment-image-placeholder"
+          role="img"
+          aria-label={`Photo placeholder: ${image.alt}`}
+        >
           <ImageIcon size={20} strokeWidth={1.4} aria-hidden="true" />
           <span>Photograph to be added</span>
         </div>

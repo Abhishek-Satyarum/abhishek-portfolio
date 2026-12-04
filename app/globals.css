@@ -1389,17 +1389,28 @@ textarea {
   line-height: 1.6;
 }
 
+.experience-scene-context {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  margin: 0.55rem 0 0;
+  color: var(--muted-subtle);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.experience-scene-context span + span::before {
+  margin-right: 0.9rem;
+  color: var(--accent);
+  content: "· ";
+}
+
 .experience-scene-description {
   max-width: 30rem;
   margin: 1.1rem 0 0;
   color: var(--muted);
   font-size: 0.9rem;
   line-height: 1.75;
-}
-
-.experience-scene-description.is-placeholder {
-  color: var(--muted-subtle);
-  font-style: italic;
 }
 
 .experience-scene-date {
@@ -1410,7 +1421,7 @@ textarea {
   color: var(--muted-subtle);
   font-size: 0.7rem;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .experience-visual {
@@ -1430,42 +1441,64 @@ textarea {
   position: absolute;
 }
 
-.experience-visual--1 .experience-photo--1 {
+.experience-visual--single .experience-photo--1 {
   inset: 0;
 }
 
-.experience-visual--2 .experience-photo--1,
-.experience-visual--3 .experience-photo--1 {
+.experience-visual--overlap-right .experience-photo--1 {
   top: 0;
   left: 0;
   width: 74%;
   height: 90%;
+  z-index: 1;
 }
 
-.experience-visual--2 .experience-photo--2 {
+.experience-visual--overlap-right .experience-photo--2 {
   right: 0;
   bottom: 0;
   width: 41%;
   height: 52%;
+  z-index: 2;
 }
 
-.experience-visual--3 .experience-photo--1 {
+.experience-visual--overlap-left .experience-photo--1 {
+  top: 0;
+  right: 0;
+  width: 74%;
+  height: 90%;
+  z-index: 1;
+}
+
+.experience-visual--overlap-left .experience-photo--2 {
+  bottom: 0;
+  left: 0;
+  width: 41%;
+  height: 52%;
+  z-index: 2;
+}
+
+.experience-visual--triptych .experience-photo--1 {
+  top: 0;
+  left: 0;
   width: 68%;
   height: 100%;
+  z-index: 1;
 }
 
-.experience-visual--3 .experience-photo--2 {
+.experience-visual--triptych .experience-photo--2 {
   top: 0;
   right: 0;
   width: 36%;
   height: 45%;
+  z-index: 2;
 }
 
-.experience-visual--3 .experience-photo--3 {
+.experience-visual--triptych .experience-photo--3 {
   right: 0;
   bottom: 0;
   width: 36%;
   height: 45%;
+  z-index: 2;
 }
 
 .experience-progress {
@@ -2018,13 +2051,19 @@ textarea {
     font-size: 0.86rem;
   }
 
-  .experience-visual--2 .experience-photo--1,
-  .experience-visual--3 .experience-photo--1 {
+  .experience-visual--overlap-right .experience-photo--1,
+  .experience-visual--triptych .experience-photo--1 {
     width: 72%;
     height: 88%;
   }
 
-  .experience-visual--2 .experience-photo--2 {
+  .experience-visual--overlap-left .experience-photo--1 {
+    width: 72%;
+    height: 88%;
+  }
+
+  .experience-visual--overlap-right .experience-photo--2,
+  .experience-visual--overlap-left .experience-photo--2 {
     width: 40%;
     height: 48%;
   }
