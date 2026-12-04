@@ -1,79 +1,104 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import MomentCard from "@/components/MomentCard";
-import { moments } from "@/content/moments";
+import type { Metadata } from "next";
+import ExperienceSequence from "@/components/moments/ExperienceSequence";
+import MomentImageFrame from "@/components/moments/MomentImageFrame";
+import TrekkingJournal from "@/components/moments/TrekkingJournal";
+import Container from "@/components/ui/Container";
+import {
+  experiences,
+  openingImages,
+  trekkingLocations,
+} from "@/content/moments";
 
-export default function Moments() {
+export const metadata: Metadata = {
+  title: "Moments | Abhishek Satyarum",
+  description:
+    "A journal of events, community experiences and trails beyond the screen.",
+};
+
+export default function MomentsPage() {
   return (
-    <>
-      <Navbar />
-
-      <main>
-        {/* Introduction */}
-        <section className="mx-auto max-w-6xl px-6 py-24">
-          <div className="max-w-3xl">
-            <p className="text-sm font-medium text-neutral-500">
-              Beyond the Code
-            </p>
-
-            <h1 className="mt-4 text-5xl font-semibold tracking-tight">
-              Moments
+    <main className="moments-page">
+      <section className="moments-opening" aria-labelledby="moments-title">
+        <Container className="moments-opening-layout">
+          <div className="moments-opening-copy">
+            <p className="eyebrow">A collection of moments</p>
+            <h1 className="moments-opening-title" id="moments-title">
+              Beyond the <span>screen.</span>
             </h1>
-
-            <p className="mt-6 text-lg leading-8 text-neutral-600">
-              Not everything worth remembering happens inside a code
-              editor. This is a collection of hackathons, communities,
-              events, adventures and experiences that have been part of
-              the journey.
+            <p className="moments-opening-description">
+              Experiences, ideas, people and places that make the journey
+              meaningful.
             </p>
           </div>
-        </section>
 
-        {/* Roadmap */}
-        <section className="border-y border-neutral-200 bg-white">
-          <div className="mx-auto max-w-5xl px-6 py-24">
-            <div className="mb-16">
-              <p className="text-sm font-medium text-neutral-500">
-                The Road So Far
-              </p>
-
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight">
-                Experiences along the way
-              </h2>
-            </div>
-
-            <div className="space-y-24">
-              {moments.map((moment, index) => (
-                <MomentCard
-                  key={moment.id}
-                  moment={moment}
-                  index={index}
-                />
-              ))}
-            </div>
+          <div
+            className="moments-opening-images"
+            role="group"
+            aria-label="Featured photograph placeholders"
+          >
+            {openingImages.map((image, index) => (
+              <MomentImageFrame
+                key={image.id}
+                image={image}
+                className={`moments-opening-frame moments-opening-frame--${index + 1}`}
+                sizes="(max-width: 700px) 85vw, (max-width: 1152px) 50vw, 560px"
+              />
+            ))}
           </div>
-        </section>
+        </Container>
+      </section>
 
-        {/* Closing */}
-        <section className="mx-auto max-w-6xl px-6 py-24">
-          <div className="max-w-2xl">
-            <p className="text-sm font-medium text-neutral-500">
-              More to come
-            </p>
-
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight">
-              The journey is still being written.
+      <section
+        className="moments-experiences"
+        aria-labelledby="moments-experiences-title"
+      >
+        <Container>
+          <header className="moments-section-heading">
+            <p className="eyebrow">02 / Experiences</p>
+            <h2 className="section-title" id="moments-experiences-title">
+              Where ideas meet action.
             </h2>
+            <p className="section-description">
+              Every experience brings a different perspective, challenge and
+              opportunity to grow.
+            </p>
+          </header>
+        </Container>
+        <ExperienceSequence experiences={experiences} />
+      </section>
 
-            <p className="mt-5 leading-7 text-neutral-600">
-              More projects, events, people and places will find their way
-              here as the journey continues.
+      <section
+        className="moments-trekking"
+        aria-labelledby="moments-trekking-title"
+      >
+        <Container>
+          <header className="moments-section-heading moments-trekking-heading">
+            <p className="eyebrow">03 / Trekking journal</p>
+            <h2 className="section-title" id="moments-trekking-title">
+              Away from the screen.
+            </h2>
+            <p className="section-description">
+              Different trails, different views, and moments worth remembering.
+            </p>
+          </header>
+          <TrekkingJournal locations={trekkingLocations} />
+        </Container>
+      </section>
+
+      <section className="moments-closing" aria-labelledby="moments-closing-title">
+        <Container>
+          <div className="moments-closing-copy">
+            <p className="eyebrow">04 / Closing frame</p>
+            <h2 className="section-title" id="moments-closing-title">
+              More moments ahead.
+            </h2>
+            <p className="section-description">
+              Still learning, building, exploring and collecting stories along
+              the way.
             </p>
           </div>
-        </section>
-      </main>
-
-      <Footer />
-    </>
+        </Container>
+      </section>
+    </main>
   );
 }

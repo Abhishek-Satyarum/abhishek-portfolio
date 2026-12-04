@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRightIcon, CloseIcon, MenuIcon } from "@/components/ui/Icons";
+import Container from "@/components/ui/Container";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -16,88 +17,85 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
 
+  function isActive(href: string) {
+    return pathname === href || (href !== "/" && pathname.startsWith(href));
+  }
+
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-[#0d1016]/85 backdrop-blur-2xl">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-6">
+    <header className="site-header">
+      <Container className="site-nav">
         <Link
           href="/"
           onClick={() => setMenuOpen(false)}
-          className="text-base font-semibold tracking-tight text-white"
+          className="brand"
+          aria-label="Abhishek Satyarum home"
         >
-          Abhishek<span className="text-violet-400">.</span>
+          Abhishek<span className="brand-mark">.</span>
         </Link>
 
-        <div className="hidden items-center gap-9 md:flex">
-          {navItems.map((item) => {
-            const active =
-              pathname === item.href ||
-              (item.href !== "/" && pathname.startsWith(item.href));
-
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`text-[13px] transition-colors ${
-                  active
-                    ? "font-semibold text-violet-400"
-                    : "text-zinc-400 hover:text-white"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </div>
+        <nav className="nav-links" aria-label="Primary navigation">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className="nav-link"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
 
         <Link
           href="/contact"
-          className="hidden items-center gap-2 text-sm text-zinc-300 transition-colors hover:text-violet-400 md:flex"
+          className="nav-contact nav-contact-desktop"
         >
-          Let's connect <ArrowUpRight size={16} />
+          Let&apos;s connect <ArrowUpRightIcon size={15} aria-hidden="true" />
         </Link>
 
         <button
           type="button"
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={menuOpen}
-          className="rounded-lg border border-white/10 p-2 text-zinc-300 transition hover:border-violet-400/40 hover:text-white md:hidden"
-          onClick={() => setMenuOpen(!menuOpen)}
+          aria-controls="mobile-navigation"
+          className="mobile-menu-button"
+          onClick={() => setMenuOpen((open) => !open)}
         >
-          {menuOpen ? <X size={19} /> : <Menu size={19} />}
+          {menuOpen ? (
+            <CloseIcon size={19} aria-hidden="true" />
+          ) : (
+            <MenuIcon size={19} aria-hidden="true" />
+          )}
         </button>
-      </nav>
+      </Container>
 
       {menuOpen && (
-        <div className="border-t border-white/[0.06] bg-[#0d1016] px-5 py-5 md:hidden">
-          <div className="mx-auto flex max-w-6xl flex-col gap-5">
-            {navItems.map((item) => {
-              const active =
-                pathname === item.href ||
-                (item.href !== "/" && pathname.startsWith(item.href));
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  className={`text-sm transition-colors ${
-                    active ? "font-semibold text-violet-400" : "text-zinc-300"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-
+        <Container>
+          <nav
+            id="mobile-navigation"
+            className="mobile-nav"
+            aria-label="Mobile navigation"
+          >
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
+                className="nav-link"
+              >
+                {item.label}
+              </Link>
+            ))}
             <Link
-              href="/#contact"
+              href="/contact"
               onClick={() => setMenuOpen(false)}
-              className="inline-flex w-fit items-center gap-2 text-sm font-medium text-violet-300"
+              className="nav-link"
             >
-              Let's connect <ArrowUpRight size={16} />
+              Let&apos;s connect
             </Link>
-          </div>
-        </div>
+          </nav>
+        </Container>
       )}
     </header>
   );

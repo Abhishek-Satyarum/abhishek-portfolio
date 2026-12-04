@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUp } from "lucide-react";
+import { ArrowUpIcon } from "@/components/ui/Icons";
 
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -24,9 +24,9 @@ export default function BackToTop() {
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Back to top"
       title="Back to top"
-      className="fixed bottom-6 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-violet-300/30 bg-[#171923]/90 text-violet-200 shadow-lg shadow-black/30 backdrop-blur-xl transition hover:-translate-y-1 hover:border-violet-300/60 hover:bg-violet-400 hover:text-[#111018] sm:bottom-8 sm:right-8"
+      className="back-to-top"
     >
-      <ArrowUp size={19} />
+      <ArrowUpIcon size={18} aria-hidden="true" />
     </button>
   );
 }

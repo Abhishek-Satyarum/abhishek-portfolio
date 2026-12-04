@@ -1,77 +1,67 @@
 
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import type { Metadata } from "next";
 import ProjectGrid from "@/components/ProjectGrid";
+import Container from "@/components/ui/Container";
+import SectionHeading from "@/components/ui/SectionHeading";
+import { ArrowUpRightIcon } from "@/components/ui/Icons";
 import { projects } from "@/content/projects";
 
+export const metadata: Metadata = {
+  title: "Projects | Abhishek Satyarum",
+  description:
+    "A collection of projects, experiments and practical solutions across AI, software development and developer tools.",
+};
+
 export default function Projects() {
-  const featuredProjects = projects.filter((project) => project.featured);
-  const otherProjects = projects.filter((project) => !project.featured);
-
   return (
-    <>
-      <Navbar />
+    <main>
+      <section className="page-intro projects-page-intro">
+        <Container>
+          <SectionHeading
+            level={1}
+            eyebrow="WHAT I'VE BEEN BUILDING"
+            title={
+              <>
+                Projects<span className="accent-text">.</span>
+              </>
+            }
+            description="A collection of projects, experiments and practical solutions across AI, software development and developer tools."
+          />
+        </Container>
+      </section>
 
-      <main className="min-h-screen">
-        {/* Page introduction */}
-        <section className="relative overflow-hidden border-b border-white/[0.06]">
-          <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-violet-500/[0.07] blur-[110px]" />
+      <section className="page-section projects-collection">
+        <Container>
+          <div className="projects-section-heading">
+            <SectionHeading
+              eyebrow="SELECTED WORK"
+              title="Things I've built"
+              description="A closer look at ideas I've explored, problems I've worked on and solutions I've developed."
+              className="projects-list-heading"
+            />
 
-          <div className="section-shell relative py-14 md:py-20">
-            <p className="section-eyebrow">What I've been building</p>
-
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white md:text-5xl">
-              Projects<span className="text-violet-400">.</span>
-            </h1>
-
-            <p className="mt-5 max-w-2xl text-sm leading-7 text-zinc-400 md:text-base">
-              A collection of projects, experiments and practical solutions
-              across AI, software development and developer tools.
-            </p>
+            <span className="projects-count" aria-label={`${projects.length} projects`}>
+              {String(projects.length).padStart(2, "0")} PROJECTS
+            </span>
           </div>
-        </section>
 
-        {/* Featured projects */}
-        {featuredProjects.length > 0 && (
-          <section className="section-shell py-12 md:py-16">
-            <div className="mb-7">
-              <p className="section-eyebrow">Selected work</p>
-              <h2 className="section-heading">Featured projects</h2>
-            </div>
+          <ProjectGrid projects={projects} />
 
-            <ProjectGrid projects={featuredProjects} />
-          </section>
-        )}
+          <div className="projects-more">
+            <p>Interested in exploring more of my work?</p>
 
-        {/* Other projects */}
-        {otherProjects.length > 0 && (
-          <section className="border-t border-white/[0.06] bg-white/[0.015]">
-            <div className="section-shell py-12 md:py-16">
-              <div className="mb-7">
-                <p className="section-eyebrow">More experiments</p>
-                <h2 className="section-heading">Other projects</h2>
-                <p className="mt-3 max-w-xl text-sm leading-7 text-zinc-400">
-                  More experiments, collaborations and development work.
-                </p>
-              </div>
-
-              <ProjectGrid projects={otherProjects} />
-
-              <a
-                href="https://github.com/Abhishek-Satyarum"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-zinc-300 transition-colors hover:text-violet-400"
-              >
-                Explore more on GitHub
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </section>
-        )}
-      </main>
-
-      <Footer />
-    </>
+            <a
+              href="https://github.com/Abhishek-Satyarum"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button button-secondary"
+            >
+              View more projects
+              <ArrowUpRightIcon size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </Container>
+      </section>
+    </main>
   );
 }

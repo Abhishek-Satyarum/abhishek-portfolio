@@ -1,62 +1,66 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import type { Metadata } from "next";
+import CertificateGallery from "@/components/CertificateGallery";
 import JourneySection from "@/components/JourneySection";
+import Container from "@/components/ui/Container";
+import SectionHeading from "@/components/ui/SectionHeading";
+import { certificates } from "@/content/certificates";
 import { journey } from "@/content/journey";
 
+export const metadata: Metadata = {
+  title: "Journey | Abhishek Satyarum",
+  description:
+    "A record of the education, work and community experiences that have shaped how I learn and build.",
+};
+
 export default function Journey() {
+  const journeyItems = journey.filter((item) => item.type !== "Hackathon");
+
   return (
-    <>
-      <Navbar />
+    <main className="journey-page">
+      <section className="page-intro journey-intro">
+        <Container>
+          <SectionHeading
+            level={1}
+            eyebrow="Learning · Building · Contributing"
+            title="My Journey"
+            description="A record of the education, work and community experiences that have shaped how I learn and build."
+          />
+        </Container>
+      </section>
 
-      <main>
-        {/* Introduction */}
-        <section className="mx-auto max-w-6xl px-6 py-24">
-          <div className="max-w-3xl">
-            <p className="text-sm font-medium text-neutral-500">
-              Learning · Building · Contributing
-            </p>
+      <section
+        className="journey-timeline-section"
+        aria-labelledby="journey-milestones-title"
+      >
+        <Container>
+          <h2 className="sr-only" id="journey-milestones-title">
+            Education, experience and community
+          </h2>
+          <JourneySection items={journeyItems} />
+        </Container>
+      </section>
 
-            <h1 className="mt-4 text-5xl font-semibold tracking-tight">
-              My Journey
-            </h1>
+      <section className="journey-certificates-section">
+        <Container>
+          <SectionHeading
+            eyebrow="CERTIFICATES & RECOGNITION"
+            title="Learning, contributing and growing."
+            description="A few milestones that represent my learning journey, contributions and experiences."
+            className="journey-certificates-heading"
+          />
+          <CertificateGallery certificates={certificates} />
+        </Container>
+      </section>
 
-            <p className="mt-6 text-lg leading-8 text-neutral-600">
-              From learning the fundamentals of technology to building
-              AI-powered applications, contributing to communities and
-              participating in hackathons, this is a record of the
-              experiences that have shaped my growth.
-            </p>
-          </div>
-        </section>
-
-        {/* Journey */}
-        <section className="border-y border-neutral-200 bg-white">
-          <div className="mx-auto max-w-6xl px-6 py-24">
-            <JourneySection items={journey} />
-          </div>
-        </section>
-
-        {/* Current Direction */}
-        <section className="mx-auto max-w-6xl px-6 py-24">
-          <div className="max-w-3xl">
-            <p className="text-sm font-medium text-neutral-500">
-              What&apos;s next
-            </p>
-
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight">
-              Still learning. Still building.
-            </h2>
-
-            <p className="mt-6 leading-7 text-neutral-600">
-              I&apos;m currently focused on becoming a stronger software
-              engineer while continuing to explore Generative AI, backend
-              development, full-stack systems and cybersecurity.
-            </p>
-          </div>
-        </section>
-      </main>
-
-      <Footer />
-    </>
+      <section className="page-section page-section-muted journey-closing">
+        <Container>
+          <SectionHeading
+            eyebrow="What's next"
+            title="Still learning. Still building."
+            description="I'm currently focused on becoming a stronger software engineer while continuing to explore Generative AI, backend development, full-stack systems and cybersecurity."
+          />
+        </Container>
+      </section>
+    </main>
   );
 }

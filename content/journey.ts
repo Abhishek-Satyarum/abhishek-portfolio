@@ -37,7 +37,7 @@ export const journey: JourneyItem[] = [
   },
 
   {
-    period: "2026",
+    period: "2026 — Present",
     type: "Community",
     title: "Google Student Ambassador — India",
     organization: "Google",
@@ -67,7 +67,7 @@ export const journey: JourneyItem[] = [
   {
     period: "2026",
     type: "Community",
-    title: "Technical Team Member",
+    title: "SHAIDS Technical Team",
     organization: "SHAIDS",
     description:
       "Contributed to the technical team and supported the student community through website development and technical events.",

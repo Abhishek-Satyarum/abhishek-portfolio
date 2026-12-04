@@ -2,7 +2,7 @@
 "use client";
 
 import type { FormEvent } from "react";
-import { ArrowUpRight, Send } from "lucide-react";
+import { ArrowUpRightIcon, SendIcon } from "@/components/ui/Icons";
 
 export default function ContactForm() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -28,9 +28,6 @@ export default function ContactForm() {
     window.location.href = mailto;
   }
 
-  const fieldClass =
-    "mt-2 w-full rounded-xl border border-white/10 bg-[#11151d] px-4 py-3 text-sm text-white outline-none transition placeholder:text-zinc-600 focus:border-violet-400/60 focus:ring-2 focus:ring-violet-400/10";
-
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
@@ -41,7 +38,8 @@ export default function ContactForm() {
             name="name"
             type="text"
             placeholder="John Doe"
-            className={fieldClass}
+            autoComplete="name"
+            className="form-field"
           />
         </label>
 
@@ -52,7 +50,8 @@ export default function ContactForm() {
             name="email"
             type="email"
             placeholder="john@example.com"
-            className={fieldClass}
+            autoComplete="email"
+            className="form-field"
           />
         </label>
       </div>
@@ -64,7 +63,7 @@ export default function ContactForm() {
           name="subject"
           type="text"
           placeholder="What's this about?"
-          className={fieldClass}
+          className="form-field"
         />
       </label>
 
@@ -75,20 +74,20 @@ export default function ContactForm() {
           name="message"
           rows={5}
           placeholder="Tell me a little about your idea..."
-          className={`${fieldClass} resize-y`}
+          className="form-field resize-y"
         />
       </label>
 
       <button
         type="submit"
-        className="inline-flex items-center gap-2 rounded-full bg-violet-400 px-5 py-3 text-sm font-semibold text-[#111018] transition hover:-translate-y-0.5 hover:bg-violet-300"
+        className="button button-primary"
       >
-        <Send size={15} />
+        <SendIcon size={15} aria-hidden="true" />
         Send message
-        <ArrowUpRight size={15} />
+        <ArrowUpRightIcon size={15} aria-hidden="true" />
       </button>
 
-      <p className="text-xs text-zinc-600">
+      <p className="text-xs text-zinc-400">
         Your email app will open with your message ready to send.
       </p>
     </form>

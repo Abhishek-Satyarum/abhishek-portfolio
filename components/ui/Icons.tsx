@@ -1,0 +1,43 @@
+export {
+  SiFastapi as FastApiIcon,
+  SiFlask as FlaskIcon,
+  SiGit as GitIcon,
+  SiJavascript as JavaScriptIcon,
+  SiLeetcode as LeetCodeIcon,
+  SiNodedotjs as NodeIcon,
+  SiPandas as PandasIcon,
+  SiPostman as PostmanIcon,
+  SiPython as PythonIcon,
+  SiReact as ReactIcon,
+  SiStreamlit as StreamlitIcon,
+} from "react-icons/si";
+export {
+  FaGithub as GitHubIcon,
+  FaJava as JavaIcon,
+  FaLinkedin as LinkedInIcon,
+} from "react-icons/fa";
+
+export {
+  ArrowLeft as ArrowLeftIcon,
+  ArrowRight as ArrowRightIcon,
+  ArrowUp as ArrowUpIcon,
+  ArrowUpRight as ArrowUpRightIcon,
+  BrainCircuit as BrainCircuitIcon,
+  BriefcaseBusiness as BriefcaseIcon,
+  CalendarDays as CalendarIcon,
+  Code2 as CodeIcon,
+  Database as DatabaseIcon,
+  ExternalLink as ExternalLinkIcon,
+  GraduationCap as GraduationCapIcon,
+  Mail as MailIcon,
+  MapPin as MapPinIcon,
+  Menu as MenuIcon,
+  Mountain as MountainIcon,
+  PanelsTopLeft as PanelsIcon,
+  Send as SendIcon,
+  ShieldCheck as ShieldIcon,
+  Sparkles as SparklesIcon,
+  Trophy as TrophyIcon,
+  UsersRound as UsersIcon,
+  X as CloseIcon,
+} from "lucide-react";

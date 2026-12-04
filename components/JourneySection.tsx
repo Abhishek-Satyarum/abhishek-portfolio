@@ -4,48 +4,33 @@ type JourneySectionProps = {
   items: JourneyItem[];
 };
 
+const categoryLabels: Record<JourneyItem["type"], string> = {
+  Education: "Education",
+  Experience: "Experience",
+  Community: "Community & Leadership",
+  Hackathon: "Hackathon",
+};
+
 export default function JourneySection({
   items,
 }: JourneySectionProps) {
   return (
-    <div className="space-y-16">
-      {items.map((item, index) => (
-        <article
-          key={`${item.title}-${index}`}
-          className="grid gap-6 md:grid-cols-[160px_1fr]"
-        >
-          <div>
-            <p className="text-sm font-medium text-neutral-500">
-              {item.period}
-            </p>
-          </div>
+    <div className="journey-timeline">
+      {items.map((item) => (
+        <article className="journey-timeline-item" key={item.title}>
+          <time className="journey-date">{item.period}</time>
+          <span className="journey-marker" aria-hidden="true" />
 
-          <div className="max-w-3xl">
-            <p className="text-xs font-medium uppercase tracking-wider text-neutral-400">
-              {item.type}
-            </p>
+          <div className="journey-entry">
+            <p className="journey-category">{categoryLabels[item.type]}</p>
+            <h3 className="journey-title">{item.title}</h3>
+            <p className="journey-organization">{item.organization}</p>
+            <p className="journey-description">{item.description}</p>
 
-            <h3 className="mt-2 text-2xl font-semibold tracking-tight">
-              {item.title}
-            </h3>
-
-            <p className="mt-1 text-sm text-neutral-500">
-              {item.organization}
-            </p>
-
-            <p className="mt-5 leading-7 text-neutral-600">
-              {item.description}
-            </p>
-
-            {item.highlights && (
-              <ul className="mt-5 space-y-2">
+            {item.highlights && item.highlights.length > 0 && (
+              <ul className="journey-highlights">
                 {item.highlights.map((highlight) => (
-                  <li
-                    key={highlight}
-                    className="text-sm text-neutral-600"
-                  >
-                    — {highlight}
-                  </li>
+                  <li key={highlight}>{highlight}</li>
                 ))}
               </ul>
             )}

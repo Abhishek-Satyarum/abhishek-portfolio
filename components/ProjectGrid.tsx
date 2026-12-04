@@ -8,9 +8,13 @@ type ProjectGridProps = {
 
 export default function ProjectGrid({ projects }: ProjectGridProps) {
   return (
-    <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-      {projects.map((project) => (
-        <ProjectCard key={project.slug} project={project} />
+    <div className="project-grid">
+      {projects.map((project, index) => (
+        <ProjectCard
+          key={project.slug}
+          project={project}
+          priority={index === 0}
+        />
       ))}
     </div>
   );
