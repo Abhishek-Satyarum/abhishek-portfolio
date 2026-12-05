@@ -1,16 +1,17 @@
 
-import type { Metadata } from "next";
 import ProjectGrid from "@/components/ProjectGrid";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { ArrowUpRightIcon } from "@/components/ui/Icons";
 import { projects } from "@/content/projects";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Projects | Abhishek Satyarum",
+export const metadata = createPageMetadata({
+  title: "Projects",
   description:
     "A collection of projects, experiments and practical solutions across AI, software development and developer tools.",
-};
+  pathname: "/projects",
+});
 
 export default function Projects() {
   return (

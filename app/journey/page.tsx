@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import CertificateGallery from "@/components/CertificateGallery";
 import JourneySection from "@/components/JourneySection";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { certificates } from "@/content/certificates";
 import { journey } from "@/content/journey";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Journey | Abhishek Satyarum",
+export const metadata = createPageMetadata({
+  title: "Journey",
   description:
     "A record of the education, work and community experiences that have shaped how I learn and build.",
-};
+  pathname: "/journey",
+});
 
 export default function Journey() {
   const journeyItems = journey.filter((item) => item.type !== "Hackathon");

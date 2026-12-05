@@ -35,6 +35,13 @@ Configure the Formspree form to deliver submissions to
 endpoint value. Restart the development server after adding or changing
 environment variables.
 
+Set `SITE_URL` to the canonical HTTPS origin of the deployed portfolio (for
+example, `https://your-domain.example`) to enable absolute canonical and social
+metadata URLs and populate `sitemap.xml` and the sitemap reference in
+`robots.txt`. Do not set it to a localhost or preview URL for production.
+Vercel Preview deployments are configured as `noindex` and disallow crawling;
+the production deployment remains indexable.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

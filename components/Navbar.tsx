@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -30,7 +31,13 @@ export default function Navbar() {
           className="brand"
           aria-label="Abhishek Satyarum home"
         >
-          Abhishek<span className="brand-mark">.</span>
+          <Image
+            src="/images/abk-logo.webp"
+            alt="Abhishek Satyarum ABK logo"
+            width={174}
+            height={82}
+            className="brand-logo"
+          />
         </Link>
 
         <nav className="nav-links" aria-label="Primary navigation">

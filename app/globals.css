@@ -215,13 +215,18 @@ textarea {
 }
 
 .brand {
-  font-size: 1rem;
-  font-weight: 650;
-  letter-spacing: -0.03em;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  line-height: 0;
 }
 
-.brand-mark {
-  color: var(--accent);
+.brand-logo {
+  display: block;
+  width: 5rem;
+  height: 2rem;
+  object-fit: contain;
+  object-position: left center;
 }
 
 .nav-links {

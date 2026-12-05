@@ -2,6 +2,14 @@
 import ContactForm from "@/components/ContactForm";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { createPageMetadata } from "@/lib/metadata";
+
+export const metadata = createPageMetadata({
+  title: "Contact",
+  description:
+    "Get in touch with Abhishek Satyarum about projects, collaborations and opportunities.",
+  pathname: "/contact",
+});
 
 const contactLinks = [
   {

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import ExperienceSequence from "@/components/moments/ExperienceSequence";
 import MomentImageFrame from "@/components/moments/MomentImageFrame";
 import TrekkingJournal from "@/components/moments/TrekkingJournal";
@@ -8,12 +7,14 @@ import {
   openingImages,
   trekkingLocations,
 } from "@/content/moments";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Moments | Abhishek Satyarum",
+export const metadata = createPageMetadata({
+  title: "Moments",
   description:
     "A journal of events, community experiences and trails beyond the screen.",
-};
+  pathname: "/moments",
+});
 
 export default function MomentsPage() {
   return (
@@ -34,7 +35,7 @@ export default function MomentsPage() {
           <div
             className="moments-opening-images"
             role="group"
-            aria-label="Featured photograph placeholders"
+            aria-label="Featured photographs"
           >
             {openingImages.map((image, index) => (
               <MomentImageFrame

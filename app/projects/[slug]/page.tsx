@@ -11,6 +11,7 @@ import {
   GitHubIcon,
 } from "@/components/ui/Icons";
 import { projects } from "@/content/projects";
+import { createPageMetadata } from "@/lib/metadata";
 
 type ProjectPageProps = {
   params: Promise<{
@@ -33,18 +34,12 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${project.title} | Abhishek Satyarum`,
-    description: project.description,
-    openGraph: {
-      title: `${project.title} | Abhishek Satyarum`,
+    ...createPageMetadata({
+      title: project.title,
       description: project.description,
+      pathname: `/projects/${project.slug}`,
       type: "article",
-    },
-    twitter: {
-      card: "summary",
-      title: `${project.title} | Abhishek Satyarum`,
-      description: project.description,
-    },
+    }),
   };
 }
 
