@@ -32,6 +32,7 @@ export {
   Mail as MailIcon,
   MapPin as MapPinIcon,
   Menu as MenuIcon,
+  MessageCircle as MessageCircleIcon,
   Mountain as MountainIcon,
   PanelsTopLeft as PanelsIcon,
   Send as SendIcon,

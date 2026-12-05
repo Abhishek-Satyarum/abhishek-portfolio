@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ArrowUpRightIcon, CloseIcon, MenuIcon } from "@/components/ui/Icons";
+import { CloseIcon, MenuIcon, MessageCircleIcon } from "@/components/ui/Icons";
 import Container from "@/components/ui/Container";
 
 const navItems = [
@@ -50,7 +50,8 @@ export default function Navbar() {
           href="/contact"
           className="nav-contact nav-contact-desktop"
         >
-          Let&apos;s connect <ArrowUpRightIcon size={15} aria-hidden="true" />
+          <MessageCircleIcon size={16} aria-hidden="true" />
+          <span>Let&apos;s connect</span>
         </Link>
 
         <button

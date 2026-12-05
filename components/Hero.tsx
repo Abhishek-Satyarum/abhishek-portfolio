@@ -56,9 +56,9 @@ export default function Hero() {
 
           <div className="hero-actions">
             <Button href={profile.resume} external variant="primary">
-              View Resume <span aria-hidden="true">↗</span>
+              View Resume
             </Button>
-            <Button href="/projects">View Projects <span aria-hidden="true">→</span></Button>
+            <Button href="/projects">View Projects</Button>
           </div>
 
           <SocialLinks className="hero-socials" />

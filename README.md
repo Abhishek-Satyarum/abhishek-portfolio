@@ -20,6 +20,21 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Contact form configuration
+
+The contact form sends submissions to Formspree. Copy `.env.example` to
+`.env.local` and replace the placeholder with the complete endpoint for your
+Formspree form:
+
+```env
+NEXT_PUBLIC_FORMSPREE_ENDPOINT=https://formspree.io/f/your-form-id
+```
+
+Configure the Formspree form to deliver submissions to
+`satyarumabhishek@gmail.com`. Keep `.env.local` private and never commit a real
+endpoint value. Restart the development server after adding or changing
+environment variables.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
